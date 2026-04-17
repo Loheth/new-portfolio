@@ -1,0 +1,295 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --mc-grass: #5d8a3c;
+  --mc-dirt: #866043;
+  --mc-stone: #7f7f7f;
+  --mc-obsidian: #0d0d1a;
+  --mc-diamond: #5decf5;
+  --mc-emerald: #17dd62;
+  --mc-gold: #f0c030;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0d0d1a;
+  color: #e8e8e8;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Pixel grid background overlay */
+.pixel-grid-bg {
+  background-image:
+    linear-gradient(rgba(93,138,60,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(93,138,60,0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Block-style scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0d1a;
+  border-left: 1px solid #1a1a3e;
+}
+::-webkit-scrollbar-thumb {
+  background: #5d8a3c;
+  border: 1px solid #4a6e30;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6faa45;
+}
+
+/* Minecraft-style selection highlight */
+::selection {
+  background: rgba(93, 138, 60, 0.4);
+  color: #ffffff;
+}
+
+/* Block card base style */
+.block-card {
+  background: #16213e;
+  border: 2px solid #1a1a3e;
+  border-top-color: #252550;
+  border-left-color: #252550;
+  border-bottom-color: #0d0d20;
+  border-right-color: #0d0d20;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.6);
+  image-rendering: pixelated;
+  position: relative;
+}
+
+.block-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.block-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 6px 8px 0px rgba(0, 0, 0, 0.7);
+  border-top-color: #3a3a7a;
+  border-left-color: #3a3a7a;
+}
+
+/* Minecraft UI panel */
+.mc-panel {
+  background: rgba(13, 13, 26, 0.95);
+  border: 2px solid #1a1a3e;
+  border-top-color: #2d2d5e;
+  border-left-color: #2d2d5e;
+  box-shadow: inset -2px -2px 0 rgba(0,0,0,0.5);
+}
+
+/* Pixel font class */
+.font-pixel {
+  font-family: 'Press Start 2P', monospace;
+  image-rendering: pixelated;
+}
+
+/* MC Button style */
+.mc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  background: linear-gradient(180deg, #5d8a3c 0%, #4a6e30 100%);
+  border: 2px solid #3a5f20;
+  border-top-color: #6faa45;
+  border-left-color: #6faa45;
+  color: #ffffff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.1s steps(2);
+  position: relative;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+  image-rendering: pixelated;
+  text-decoration: none;
+}
+
+.mc-button:hover {
+  background: linear-gradient(180deg, #6faa45 0%, #5d8a3c 100%);
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.6);
+}
+
+.mc-button:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+}
+
+.mc-button-secondary {
+  background: linear-gradient(180deg, #252550 0%, #1a1a3e 100%);
+  border-color: #0d0d20;
+  border-top-color: #3a3a7a;
+  border-left-color: #3a3a7a;
+}
+
+.mc-button-secondary:hover {
+  background: linear-gradient(180deg, #3a3a7a 0%, #252550 100%);
+}
+
+.mc-button-ghost {
+  background: transparent;
+  border: 2px solid #5d8a3c;
+  color: #5d8a3c;
+}
+
+.mc-button-ghost:hover {
+  background: rgba(93, 138, 60, 0.15);
+  color: #6faa45;
+  border-color: #6faa45;
+}
+
+/* Inventory slot */
+.inv-slot {
+  background: #131325;
+  border: 2px solid #0d0d20;
+  border-top-color: #2d2d5e;
+  border-left-color: #2d2d5e;
+  position: relative;
+  transition: all 0.15s ease;
+  cursor: default;
+}
+
+.inv-slot:hover {
+  background: #1e1e42;
+  border-top-color: #4040aa;
+  border-left-color: #4040aa;
+}
+
+/* Hotbar slot (selected) */
+.inv-slot-selected {
+  border-color: #ffffff !important;
+  background: #1e1e42;
+}
+
+/* XP Bar */
+.xp-bar {
+  background: #131325;
+  border: 1px solid #1a1a3e;
+  border-radius: 0;
+  overflow: hidden;
+}
+.xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #17dd62, #6faa45);
+  transition: width 1s ease;
+  position: relative;
+}
+.xp-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.2) 0%, transparent 100%);
+}
+
+/* Glow text effects */
+.text-glow-green {
+  color: #55ff55;
+  text-shadow: 0 0 10px rgba(85, 255, 85, 0.6), 0 0 20px rgba(85, 255, 85, 0.3);
+}
+
+.text-glow-diamond {
+  color: #5decf5;
+  text-shadow: 0 0 10px rgba(93, 236, 245, 0.6), 0 0 20px rgba(93, 236, 245, 0.3);
+}
+
+.text-glow-gold {
+  color: #f0c030;
+  text-shadow: 0 0 10px rgba(240, 192, 48, 0.6), 0 0 20px rgba(240, 192, 48, 0.3);
+}
+
+/* Section heading style */
+.section-title {
+  font-family: 'Press Start 2P', monospace;
+  color: #55ff55;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.8), 0 0 20px rgba(85, 255, 85, 0.3);
+  letter-spacing: 2px;
+}
+
+/* Pixel border effect */
+.pixel-border {
+  border: 2px solid #1a1a3e;
+  border-top-color: #2d2d5e;
+  border-left-color: #2d2d5e;
+  border-bottom-color: #080810;
+  border-right-color: #080810;
+}
+
+/* Tooltip */
+.mc-tooltip {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  background: rgba(16, 0, 16, 0.95);
+  border: 1px solid #7f00ff;
+  padding: 6px 10px;
+  color: #fff;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Tag chip */
+.tech-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 3px 8px;
+  background: rgba(93, 138, 60, 0.15);
+  border: 1px solid rgba(93, 138, 60, 0.3);
+  color: #6faa45;
+  transition: all 0.2s;
+}
+
+.tech-tag:hover {
+  background: rgba(93, 138, 60, 0.3);
+  border-color: rgba(93, 138, 60, 0.6);
+}
+
+/* Divider */
+.mc-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #5d8a3c, #5decf5, #5d8a3c, transparent);
+  opacity: 0.4;
+}
+
+/* Scanline effect */
+.scanline-overlay {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+}
+
+/* Floating particles */
+@keyframes particleFloat {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+}
+
+.particle {
+  animation: particleFloat linear infinite;
+}
