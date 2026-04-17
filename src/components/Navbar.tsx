@@ -48,21 +48,9 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14">
           {/* Logo */}
-          <a href="#hero" className="flex items-center gap-2 group">
-            <div className="w-7 h-7 relative">
-              {/* Grass block icon */}
-              <div className="absolute inset-0 bg-mc-grass border border-mc-grass-dark" />
-              <div className="absolute bottom-0 left-0 right-0 h-[45%] bg-mc-dirt border-t border-mc-dirt-dark" />
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%)",
-                }}
-              />
-            </div>
+          <a href="#hero" className="flex items-center group">
             <span className="font-pixel text-[10px] text-mc-text-green group-hover:text-glow-green transition-all">
-              LohethCraft
+              Loheth Senthil
             </span>
           </a>
 

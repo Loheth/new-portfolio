@@ -91,7 +91,7 @@ export default function Hero() {
         <motion.div variants={itemVariants} className="mb-4">
           <h1 className="font-pixel text-mc-emerald leading-relaxed">
             <span className="block text-xl sm:text-2xl lg:text-3xl mb-2 text-glow-green">
-              LohethCraft
+              Loheth Senthil
             </span>
             <span className="block text-sm sm:text-base lg:text-lg text-mc-text-primary/80">
               {displayed}
@@ -137,29 +137,6 @@ export default function Hero() {
           </a>
         </motion.div>
 
-        {/* Stats bar */}
-        <motion.div
-          variants={itemVariants}
-          className="mt-16 grid grid-cols-3 gap-4 max-w-lg mx-auto"
-        >
-          {[
-            { label: "Projects", value: "6+", color: "text-mc-emerald" },
-            { label: "Years Exp", value: "3+", color: "text-mc-diamond" },
-            { label: "Systems Built", value: "∞", color: "text-mc-gold" },
-          ].map((stat) => (
-            <div
-              key={stat.label}
-              className="mc-panel p-4 text-center pixel-border"
-            >
-              <div className={`font-pixel text-lg ${stat.color}`}>
-                {stat.value}
-              </div>
-              <div className="font-mono text-[10px] text-mc-text-secondary mt-1">
-                {stat.label}
-              </div>
-            </div>
-          ))}
-        </motion.div>
       </motion.div>
 
       {/* Scroll indicator */}
